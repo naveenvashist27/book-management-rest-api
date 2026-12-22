@@ -1,4 +1,4 @@
-package com.api.book.bootrestbook.entites;
+package com.api.book.bootrestbook.model;
 
 public class Book {
     private int id;

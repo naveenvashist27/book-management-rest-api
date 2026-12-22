@@ -4,7 +4,7 @@ package com.api.book.bootrestbook.controllers;
 // import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.api.book.bootrestbook.entites.Book;
+import com.api.book.bootrestbook.model.Book;
 import com.api.book.bootrestbook.services.BookService;
 
 import java.util.List;

@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
-import com.api.book.bootrestbook.entites.Book;
+import com.api.book.bootrestbook.model.Book;
 
 @Component
 public class BookService {
