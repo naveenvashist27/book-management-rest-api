@@ -9,19 +9,21 @@ import com.api.book.bootrestbook.model.Book;
 /** Composable query filters for searching books. A null or blank argument means "no filter". */
 public final class BookSpecifications {
 
+    private static final char ESCAPE = '\\';
+
     private BookSpecifications() {
     }
 
     public static Specification<Book> titleContains(String title) {
         return (root, query, cb) -> isBlank(title)
                 ? null
-                : cb.like(cb.lower(root.get("title")), likePattern(title));
+                : cb.like(cb.lower(root.get("title")), likePattern(title), ESCAPE);
     }
 
     public static Specification<Book> authorNameContains(String authorName) {
         return (root, query, cb) -> isBlank(authorName)
                 ? null
-                : cb.like(cb.lower(root.join("author").get("name")), likePattern(authorName));
+                : cb.like(cb.lower(root.join("author").get("name")), likePattern(authorName), ESCAPE);
     }
 
     public static Specification<Book> genreEquals(String genre) {
