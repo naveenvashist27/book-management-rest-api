@@ -36,3 +36,9 @@ app:
     librarian:
       username: ${LIBRARIAN_USERNAME:librarian}
       password: ${LIBRARIAN_PASSWORD}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
