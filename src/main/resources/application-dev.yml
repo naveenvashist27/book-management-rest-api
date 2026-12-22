@@ -9,3 +9,13 @@ spring:
   h2:
     console:
       enabled: true
+
+# Development-only credentials. Never use these outside local development.
+app:
+  security:
+    admin:
+      username: admin
+      password: admin123
+    librarian:
+      username: librarian
+      password: librarian123

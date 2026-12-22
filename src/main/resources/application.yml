@@ -26,3 +26,13 @@ management:
     web:
       exposure:
         include: health,info
+
+# API users for HTTP Basic auth. Passwords must be provided via environment variables.
+app:
+  security:
+    admin:
+      username: ${ADMIN_USERNAME:admin}
+      password: ${ADMIN_PASSWORD}
+    librarian:
+      username: ${LIBRARIAN_USERNAME:librarian}
+      password: ${LIBRARIAN_PASSWORD}
