@@ -4,6 +4,13 @@
 
 A production-style REST API for a library catalogue, built with Spring Boot 3 and Java 17. It manages books and authors on PostgreSQL. Reads are public and writes require a role. The API supports pagination, sorting and search, returns the same JSON error shape everywhere, and is documented with OpenAPI. It runs with one `docker compose up`.
 
+## The problem
+
+Most tutorial CRUD APIs stop at "it returns JSON". A service that other teams depend on also needs input
+validation, a consistent error shape, paging for large lists, role-based write access, versioned schema
+migrations and tests that keep coverage from slipping. This project builds a library catalogue API with
+all of those, so it is closer to what runs in production.
+
 ## Features
 
 - **Books and authors** with a one-to-many relationship (an author has many books)
@@ -205,3 +212,10 @@ Use the **Authorize** button in Swagger UI to enter Basic credentials for write 
 ## Tech stack
 
 Java 17 · Spring Boot 3.5 · Spring Web · Spring Data JPA · Spring Security · Bean Validation · Flyway · PostgreSQL · H2 · springdoc-openapi · JUnit 5 · Mockito · JaCoCo · Docker · GitHub Actions
+
+## Future improvements
+
+- **JWT authentication** as an OAuth 2.0 resource server, replacing HTTP Basic (the rules already live in one `SecurityConfig` class).
+- **Borrowing and returns**: members, loans and due dates on top of the catalogue.
+- **Caching** for frequently read books and authors.
+- **Full-text search** in PostgreSQL instead of `contains` matching.
